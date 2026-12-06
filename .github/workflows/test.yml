@@ -4,10 +4,20 @@ on:
   push:
     branches: ["main", "master"]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
+    name: Typecheck, Lint, Test & Build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout repository
@@ -25,11 +35,17 @@ jobs:
       - name: Generate Prisma client
         run: npx prisma generate
 
-      - name: Typecheck
+      - name: TypeScript typecheck
         run: npm run typecheck
 
-      - name: Lint
+      - name: ESLint check
         run: npm run lint
 
-      - name: Unit tests
+      - name: Unit & fallback tests
         run: npm test
+
+      - name: Production Next.js build
+        run: npm run build
+        env:
+          LLM_PROVIDER: mock
+          NEXT_PUBLIC_MAP_PROVIDER: leaflet

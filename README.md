@@ -1,5 +1,11 @@
 # SafaiKavach
 
+[![CI](https://github.com/kaizen105/SafaiKavach/actions/workflows/test.yml/badge.svg)](https://github.com/kaizen105/SafaiKavach/actions/workflows/test.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-safaikavach.vercel.app-0ea5e9)](https://safaikavach.vercel.app)
+[![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Vitest](https://img.shields.io/badge/Tests-231%20Passing-16a34a?logo=vitest&logoColor=white)](https://vitest.dev)
+
 SafaiKavach is an intake and dispatch platform for road hazards including biomedical waste, loose electrical wiring, chemical leaks, demolition debris, and open garbage heaps. It provides voice and text intake, PostGIS municipal ward tagging, deterministic dispatch routing, statistical early warning anomaly detection, and weekly mitigation plan generation. All data is synthetic.
 
 Live deployment: https://safaikavach.vercel.app
@@ -500,6 +506,17 @@ npm run backtest
 Result on 2026-11-19:
 * Seeds evaluated: 1, 2, 3, 4, 5 (5,000 trials per cell)
 * Outcome: Confirms MIN_HIGH=13 satisfies the 5.00% false alarm rate limit on the worst seed across all baselines.
+
+### Continuous Integration (GitHub Actions)
+Automated quality checks run via `.github/workflows/test.yml` on every push to `main` / `master`, every pull request, and manual `workflow_dispatch` triggers:
+* Runner & Runtime: `ubuntu-latest` with Node.js 22 and cached npm dependencies (`npm ci`)
+* Concurrency: Automatically cancels superseded in-progress runs per branch
+* Pipeline Steps:
+  1. `npx prisma generate` (Prisma Client generation)
+  2. `npm run typecheck` (TypeScript strict check)
+  3. `npm run lint` (ESLint verification)
+  4. `npm test` (Offline Vitest unit and fallback suite)
+  5. `npm run build` (Database-free Next.js production build check)
 
 ## 12. Known Limitations and What Is Unproven
 
