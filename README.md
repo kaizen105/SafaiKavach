@@ -535,9 +535,9 @@ The following verified screenshots reflect the active municipal operations dashb
 ![7-Day Municipal Mitigation Strategy](docs/screenshots/mitigation.png)
 *Renders the Executive Operational Directive banner, Department Allocation Overview, and targeted priority intervention cards partitioned into Quantitative Evidence, Diagnostic Hypotheses, and Prescribed Operational Actions.*
 
-### Mobile Responsive View (390px)
-![Mobile Responsive View](docs/screenshots/mobile.png)
-*Demonstrates single-column mobile collapse with stacked KPI metrics, collapsible voice and text dispatch drawer, and bottom disclaimer positioning.*
+### Mobile Responsive View
+![Mobile Responsive View](docs/screenshots/mobile.jpg)
+*Shows the live mobile view on `safaikavach.vercel.app` with responsive navigation tabs, live PostGIS database connection status, stacked KPI metrics, filter controls, clustered map preview, and bottom synthetic data disclaimer.*
 
 ## 14. Future Roadmap and Engineering Improvements
 
