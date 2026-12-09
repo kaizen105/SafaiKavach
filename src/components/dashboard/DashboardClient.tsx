@@ -284,15 +284,15 @@ export function DashboardClient() {
       </header>
 
       {/* Main Command Workspace */}
-      <div className="flex flex-col md:flex-row flex-1 min-h-0 md:h-full h-auto overflow-y-auto md:overflow-hidden relative">
+      <div className="flex flex-col md:flex-row flex-1 min-h-0 overflow-y-auto md:overflow-hidden relative">
         {/* Collapsible Left Incident Reporter & Recent Stream */}
         {isSidebarOpen && (
-          <aside aria-label="Incident Reporter" className="w-full md:w-[380px] max-w-full flex flex-col border-r border-slate-800/80 bg-slate-900/95 md:overflow-y-auto p-3.5 gap-4 shrink-0 overflow-x-hidden">
+          <aside aria-label="Incident Reporter" className="w-full md:w-[380px] max-w-full md:h-full md:min-h-0 max-h-[75vh] md:max-h-none flex flex-col border-r border-slate-800/80 bg-slate-900/95 overflow-y-auto p-3.5 gap-4 shrink-0 overflow-x-hidden">
             <div className="border-b border-slate-800/80 shrink-0 pb-3">
               <VoiceReporter />
             </div>
 
-            <div className="flex-1 flex flex-col min-h-0">
+            <div className="flex flex-col shrink-0 pb-2">
               <div className="flex items-center justify-between mb-3">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-200">Recent Incident Stream</h3>
                 <span className="text-[10px] font-mono text-slate-400 bg-slate-950 px-2 py-0.5 rounded border border-slate-800">
@@ -300,7 +300,7 @@ export function DashboardClient() {
                 </span>
               </div>
 
-              <div className="space-y-2.5 overflow-y-auto pr-1">
+              <div className="space-y-2.5 pr-1">
                 {reports.map((r) => {
                   const isSelected = selectedReportId === r.report_id;
                   const badge = getDispatchBadge(r.action_required);
